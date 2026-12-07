@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+        content="width=device-width,initial-scale=1.0">
+        <title>{% block titre %}
+            Médicheck{% endblock %}</title>
+            <link rel="stylesheet"
+            href="{{url_for('static', filename='css/style.css')}}">
+            <link rel="icon"
+            href="{{url_for('static', filename='images/favicon.svg')}}"
+            type="image/svg+xml">
+    </head>
+    <body>
+        <!--Navigation principale-->
+        <header class="top">
+            <a class="logo"href="/">
+                <img src="{{url_for('static', filename='images/logo.svg')}}"
+                alt=""width="34"
+                height="34"
+                Médicheck
+            </a>
+        <nav class="navigation"aria_label="Navigation principale">
+            <a href="/">Accueil</a>
+            <a href="/connexion">Connexion</a>
+            <a href="/inscription">Créer un compte</a>
+            <button type="button"id="theme"class="btn sec">
+                Changer de thème 
+            </button>
+        </nav>
+    </header>
+    <!--Contenu prope à chaque page-->
+    <main id="contenu">
+        {%block contenu%}
+        {%endblock%}
+    </main>
+    <!--Pied de page commun-->
+    <footer class="pied">
+        <p><strong>Médicheck</strong>-Trophées NSI 2027</p>
+        <p>Médicheck est un outil d'information et de prévention. Il ne remplace pas l'avis d'un professionnel de santé.
+        </p>
+    </footer>
+    </body>
