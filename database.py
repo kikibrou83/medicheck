@@ -37,6 +37,14 @@ def creer_tables():
         FOREIGN KEY (medicament_id) REFERENCES  medicaments(id)
         )""")
     con.commit()
+    con.execute("""
+    CREATE TABLE IF NOT EXISTS interactions(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        substance_a TEXT NOT NULL,
+        substance_b TEXT NOT NULL,
+        niveau TEXT,
+        conseil TEXT
+        )""")
     con.close()
 
 
@@ -45,5 +53,6 @@ if __name__ == "__main__":
     creer_tables()
     print("Connexion OK")
     con.close()
+
 
     
